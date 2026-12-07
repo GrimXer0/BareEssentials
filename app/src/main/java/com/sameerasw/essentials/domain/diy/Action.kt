@@ -810,4 +810,63 @@ sealed interface Action {
                 return perms.toList()
             }
     }
+
+    @Keep
+    data class RunAdbCommand(
+        @SerializedName("command") val command: String = "",
+    ) : Action {
+        override val title: Int get() = R.string.diy_action_adb_command
+        override val icon: Int get() = R.drawable.rounded_bolt_24
+        override val permissions: List<String> get() = listOf("SHIZUKU", "ROOT")
+        override val isConfigurable: Boolean get() = true
+    }
+
+    @Keep
+    enum class IntentTargetType {
+        @SerializedName("BROADCAST")
+        BROADCAST,
+
+        @SerializedName("ACTIVITY")
+        ACTIVITY,
+
+        @SerializedName("SERVICE")
+        SERVICE,
+    }
+
+    @Keep
+    data class SendIntent(
+        @SerializedName("action") val action: String = "",
+        @SerializedName("packageName") val packageName: String = "",
+        @SerializedName("className") val className: String = "",
+        @SerializedName("dataUri") val dataUri: String = "",
+        @SerializedName("extras") val extras: String = "",
+        @SerializedName("targetType") val targetType: IntentTargetType = IntentTargetType.BROADCAST,
+    ) : Action {
+        override val title: Int get() = R.string.diy_action_send_intent
+        override val icon: Int get() = R.drawable.rounded_rocket_launch_24
+        override val isConfigurable: Boolean get() = true
+    }
+
+    @Keep
+    data class PlayMediaInApp(
+        @SerializedName("packageName") val packageName: String = "",
+        @SerializedName("appName") val appName: String = "",
+        @SerializedName("launchIfInactive") val launchIfInactive: Boolean = true,
+    ) : Action {
+        override val title: Int get() = R.string.diy_action_play_media_in_app
+        override val icon: Int get() = R.drawable.round_play_arrow_24
+        override val isConfigurable: Boolean get() = true
+    }
+
+    @Keep
+    data class SetLauncher(
+        @SerializedName("packageName") val packageName: String = "",
+        @SerializedName("appName") val appName: String = "",
+        @SerializedName("goHomeAfter") val goHomeAfter: Boolean = false,
+    ) : Action {
+        override val title: Int get() = R.string.diy_action_set_launcher
+        override val icon: Int get() = R.drawable.rounded_home_24
+        override val permissions: List<String> get() = listOf("SHIZUKU", "ROOT")
+        override val isConfigurable: Boolean get() = true
+    }
 }

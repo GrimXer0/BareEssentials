@@ -101,6 +101,8 @@ import com.sameerasw.essentials.ui.core.containers.FilledSidesCarousel
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.BluetoothDeviceSelectionSheet
+import com.sameerasw.essentials.ui.core.sheets.AppShortcutTriggerSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.IntentTriggerSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.NotificationTriggerSheet
 import com.sameerasw.essentials.ui.core.sheets.SystemMetricSheet
 import com.sameerasw.essentials.ui.core.sheets.WifiNetworkSelectionSheet
@@ -378,6 +380,8 @@ fun AutomationEditorScreen(
         var showWifiSettings by remember { mutableStateOf(false) }
         var showNotificationTriggerSettings by remember { mutableStateOf(false) }
         var showSystemMetricSettings by remember { mutableStateOf(false) }
+        var showIntentTriggerSettings by remember { mutableStateOf(false) }
+        var showAppShortcutTriggerSettings by remember { mutableStateOf(false) }
         var editingLocationTrigger by remember { mutableStateOf<Trigger?>(null) }
 
         val isTriggerConfigured =
@@ -389,6 +393,8 @@ fun AutomationEditorScreen(
                 is Trigger.NotificationReceived -> trigger.packageName.isNotBlank() || trigger.textContains.isNotBlank()
                 is Trigger.ArriveAtLocation -> trigger.latitude != 0.0 || trigger.longitude != 0.0
                 is Trigger.LeaveLocation -> trigger.latitude != 0.0 || trigger.longitude != 0.0
+                is Trigger.IntentReceived -> trigger.action.isNotBlank()
+                is Trigger.AppShortcut -> trigger.label.isNotBlank()
                 else -> true
             }
 
@@ -418,6 +424,10 @@ fun AutomationEditorScreen(
                 is Action.CustomSettings -> action.entries.isNotEmpty()
                 is Action.Keyboard -> !action.inputMethodId.isNullOrBlank()
                 is Action.SetMode -> action.modeId.isNotBlank()
+                is Action.RunAdbCommand -> action.command.isNotBlank()
+                is Action.SendIntent -> action.action.isNotBlank() || (action.packageName.isNotBlank() && action.className.isNotBlank())
+                is Action.PlayMediaInApp -> action.packageName.isNotBlank()
+                is Action.SetLauncher -> action.packageName.isNotBlank()
                 else -> true
             }
 
@@ -1035,6 +1045,11 @@ fun AutomationEditorScreen(
                                                                     (selectedTrigger as? Trigger.Schedule)?.days ?: emptySet(),
                                                             ),
                                                         ),
+                                                    R.string.diy_category_system to
+                                                        listOf(
+                                                            (selectedTrigger as? Trigger.IntentReceived) ?: Trigger.IntentReceived(),
+                                                            (selectedTrigger as? Trigger.AppShortcut) ?: Trigger.AppShortcut(),
+                                                        ),
                                                 )
                                             }
 
@@ -1107,6 +1122,8 @@ fun AutomationEditorScreen(
                                                                     selectedTrigger = trigger
                                                                     showSystemMetricSettings = true
                                                                 }
+                                                                is Trigger.IntentReceived -> showIntentTriggerSettings = true
+                                                                is Trigger.AppShortcut -> showAppShortcutTriggerSettings = true
                                                                 else -> {}
                                                             }
                                                         },
@@ -1399,6 +1416,28 @@ fun AutomationEditorScreen(
                             onSave = {
                                 selectedTrigger = it
                                 showNotificationTriggerSettings = false
+                            },
+                        )
+                    }
+
+                    if (showIntentTriggerSettings) {
+                        IntentTriggerSettingsSheet(
+                            initialTrigger = selectedTrigger as? Trigger.IntentReceived,
+                            onDismiss = { showIntentTriggerSettings = false },
+                            onSave = {
+                                selectedTrigger = it
+                                showIntentTriggerSettings = false
+                            },
+                        )
+                    }
+
+                    if (showAppShortcutTriggerSettings) {
+                        AppShortcutTriggerSettingsSheet(
+                            initialTrigger = selectedTrigger as? Trigger.AppShortcut,
+                            onDismiss = { showAppShortcutTriggerSettings = false },
+                            onSave = {
+                                selectedTrigger = it
+                                showAppShortcutTriggerSettings = false
                             },
                         )
                     }

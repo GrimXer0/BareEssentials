@@ -11,6 +11,7 @@ package com.sameerasw.essentials.data.repository
 
 import android.content.Context
 import com.google.gson.Gson
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.domain.model.UpdateInfo
 import com.sameerasw.essentials.utils.AutoUpdateManagerHelper
 import kotlinx.coroutines.Dispatchers
@@ -25,11 +26,11 @@ class UpdateRepository {
         currentVersion: String,
     ): UpdateInfo? =
         withContext(Dispatchers.IO) {
-            if (!isPreReleaseCheckEnabled) {
+            if (!isPreReleaseCheckEnabled && BuildConfig.UPDATE_JSON_URL.isNotEmpty()) {
                 try {
                     val autoUpdateHelper = AutoUpdateManagerHelper(context)
                     val updateFeatures =
-                        autoUpdateHelper.checkForUpdate("https://sameerasw.com/essentials-update.json")
+                        autoUpdateHelper.checkForUpdate(BuildConfig.UPDATE_JSON_URL)
 
                     if (updateFeatures != null && updateFeatures.latestversion.isNotEmpty()) {
                         val latestVersion = updateFeatures.latestversion
@@ -45,7 +46,7 @@ class UpdateRepository {
                                 ) {
                                     updateFeatures.changelog
                                 } else {
-                                    "https://github.com/sameerasw/essentials/releases"
+                                    "https://github.com/${BuildConfig.UPDATE_REPO}/releases"
                                 },
                             isUpdateAvailable = hasUpdate,
                         )
@@ -66,9 +67,9 @@ class UpdateRepository {
             try {
                 val urlString =
                     if (isPreReleaseCheckEnabled) {
-                        "https://api.github.com/repos/sameerasw/essentials/releases"
+                        "https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases"
                     } else {
-                        "https://api.github.com/repos/sameerasw/essentials/releases/latest"
+                        "https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases/latest"
                     }
 
                 val url = URL(urlString)

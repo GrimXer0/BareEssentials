@@ -40,6 +40,8 @@ data class AutomationSuggestion(
             "WifiDisconnected",
             "AndroidAutoConnected",
             "AndroidAutoDisconnected",
+            "IntentReceived",
+            "AppShortcut",
         ],
     )
     val triggerType: String? = null,
@@ -90,4 +92,14 @@ data class AutomationSuggestion(
     val dimWallpaperAmount: Float? = null,
     @Guide(description = "Select keyboard from the list to switch")
     val keyboard: String? = null,
+    @Guide(description = "Shell command string for RunAdbCommand action")
+    val adbCommand: String? = null,
+    @Guide(description = "Intent action string for IntentReceived trigger or SendIntent action")
+    val intentAction: String? = null,
+    @Guide(description = "Optional target package name for SendIntent, PlayMediaInApp, or SetLauncher")
+    val targetPackageName: String? = null,
+    @Guide(description = "Target type for SendIntent action: BROADCAST, ACTIVITY, or SERVICE")
+    val intentTargetType: String? = null,
+    @Guide(description = "Label for AppShortcut trigger")
+    val shortcutLabel: String? = null,
 )

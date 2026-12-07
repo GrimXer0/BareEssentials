@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Remove unused permissions -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" tools:node="remove" />
+    <uses-permission android:name="android.permission.DETECT_SCREEN_RECORDING" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" tools:node="remove" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL" tools:node="remove" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" tools:node="remove" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.BIND_APPWIDGET" tools:node="remove" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" tools:node="remove" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <permission android:name="com.sameerasw.permission.ESSENTIALS_AIRSYNC_BRIDGE" tools:node="remove" />
+    <uses-permission android:name="com.sameerasw.permission.ESSENTIALS_AIRSYNC_BRIDGE" tools:node="remove" />
+    <permission-group android:name="com.sameerasw.essentials.permission-group.EXTERNAL_CONTROL" tools:node="remove" />
+    <permission android:name="com.sameerasw.essentials.permission.EXTERNAL_CONTROL" tools:node="remove" />
+
+    <!-- Remove unused CarrierConfig instrumentation -->
+    <instrumentation android:name=".shizuku.CarrierConfigModifier" tools:node="remove" />
+
+    <application
+        android:label="Bare Essentials"
+        tools:replace="android:label">
+
+        <!-- Remove full-edition MainActivity, aliases, and SettingsActivity -->
+        <activity android:name=".MainActivity" tools:node="remove" />
+        <activity-alias android:name=".MainActivityLegacy" tools:node="remove" />
+        <activity-alias android:name=".MainActivityBlack" tools:node="remove" />
+        <activity-alias android:name=".MainActivityGta" tools:node="remove" />
+        <activity-alias android:name=".MainActivityGoogle" tools:node="remove" />
+        <activity android:name=".SettingsActivity" tools:node="remove" />
+        <activity android:name=".FeatureSettingsActivity" tools:node="remove" />
+
+        <!-- Remove unused share/link/location/search/watermark/wallpaper/overlay activities -->
+        <activity android:name=".LinkPickerActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.LocationAlarmActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.TravelCompassActivity" tools:node="remove" />
+        <service android:name=".services.LocationReachedService" tools:node="remove" />
+        <activity android:name=".ui.activities.WatermarkActivity" tools:node="remove" />
+        <activity android:name=".PixelSearchActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.PixelSearchResultsActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.PixelSearchbarSettingsActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.PixelSearchbarTapActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.BubbleWebActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.IslandActionActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.WallpaperActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.WallpaperStagingActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.LiveWallpaperActivity" tools:node="remove" />
+        <service android:name=".services.LiveWallpaperService" tools:node="remove" />
+        <service android:name=".services.dreams.AmbientDreamService" tools:node="remove" />
+        <activity android:name=".AppLockActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.ConsciousGateActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.TileAuthActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.LockscreenActionActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.QSPreferencesActivity" tools:node="remove" />
+        <activity android:name=".ShutUpShortcutActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.AppVolumeControlActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.FlashlightIntensityActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.RipplePositionPickerActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.SmartPixelsIntensityActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.PrivateDnsSettingsActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.DefaultLauncherSettingsActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.DebuggingSettingsActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.ColorPickerActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.BatteryDetailsActivity" tools:node="remove" />
+
+        <!-- Remove unused IME, voice, wear, lighting, split-screen, and call services/receivers -->
+        <service android:name=".ime.EssentialsInputMethodService" tools:node="remove" />
+        <service android:name=".services.EssentialsWearableListenerService" tools:node="remove" />
+        <service android:name=".services.widgets.WidgetScraperService" tools:node="remove" />
+        <service android:name=".services.EssentialsVoiceInteractionService" tools:node="remove" />
+        <service android:name=".services.EssentialsVoiceInteractionSessionService" tools:node="remove" />
+        <service android:name=".services.EssentialsRecognitionService" tools:node="remove" />
+        <service android:name=".services.NotificationLightingService" tools:node="remove" />
+        <service android:name=".services.BatteryNotificationService" tools:node="remove" />
+        <service android:name=".services.SplitScreenShortcutService" tools:node="remove" />
+        <receiver android:name=".services.receivers.SecurityDeviceAdminReceiver" tools:node="remove" />
+        <receiver android:name=".services.receivers.AirSyncBridgeReceiver" tools:node="remove" />
+        <receiver android:name=".services.receivers.CallVibrationReceiver" tools:node="remove" />
+        <receiver android:name=".services.CallReceiver" tools:node="remove" />
+        <receiver android:name=".receivers.UrlShortenerActionReceiver" tools:node="remove" />
+        <receiver android:name=".receivers.ScreenshotCleanupActionReceiver" tools:node="remove" />
+        <receiver android:name=".services.receivers.StatusBarAutomationReceiver" tools:node="remove" />
+        <receiver android:name=".services.receivers.BatteryAutomationReceiver" tools:node="remove" />
+
+        <!-- Remove External Control API & AppFunctions -->
+        <provider android:name=".external.ExternalControlProvider" tools:node="remove" />
+        <receiver android:name=".external.ExternalTokenActionReceiver" tools:node="remove" />
+        <receiver android:name=".external.ExternalActionReceiver" tools:node="remove" />
+        <service android:name=".appfunctions.EssentialsAppFunctionService" tools:node="remove" />
+
+        <!-- Remove unused widgets, widget config activities, and Glance widget components -->
+        <receiver android:name=".services.widgets.PixelSearchbarWidgetReceiver" tools:node="remove" />
+        <receiver android:name=".services.ScreenOffWidgetProvider" tools:node="remove" />
+        <receiver android:name=".services.widgets.BatteriesWidgetReceiver" tools:node="remove" />
+        <receiver android:name=".services.widgets.FavoritesWidgetReceiver" tools:node="remove" />
+        <receiver android:name=".services.widgets.QsTilesWidgetReceiver" tools:node="remove" />
+        <receiver android:name=".services.widgets.StackWidgetProvider" tools:node="remove" />
+        <receiver android:name=".services.receivers.QsTileActionRouter" tools:node="remove" />
+        <activity android:name=".ui.activities.BatteriesWidgetConfigureActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.ScreenOffWidgetConfigureActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.QsTilesWidgetConfigurationActivity" tools:node="remove" />
+        <activity android:name=".ui.activities.WidgetStackConfigureActivity" tools:node="remove" />
+        <activity android:name="androidx.glance.appwidget.action.ActionTrampolineActivity" tools:node="remove" />
+        <activity android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity" tools:node="remove" />
+        <receiver android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver" tools:node="remove" />
+        <receiver android:name="androidx.glance.appwidget.UnmanagedSessionReceiver" tools:node="remove" />
+        <receiver android:name="androidx.glance.appwidget.MyPackageReplacedReceiver" tools:node="remove" />
+        <service android:name="androidx.glance.appwidget.GlanceRemoteViewsService" tools:node="remove" />
+
+        <!-- Remove unused Quick Settings tiles (keep AppFreezingTileService) -->
+        <service android:name=".services.tiles.CaffeinateTileService" tools:node="remove" />
+        <service android:name=".services.tiles.SoundModeTileService" tools:node="remove" />
+        <service android:name=".services.tiles.UiBlurTileService" tools:node="remove" />
+        <service android:name=".services.tiles.BubblesTileService" tools:node="remove" />
+        <service android:name=".services.tiles.MonoAudioTileService" tools:node="remove" />
+        <service android:name=".services.tiles.AccessibilityTileService" tools:node="remove" />
+        <service android:name=".services.tiles.PrivateNotificationsTileService" tools:node="remove" />
+        <service android:name=".services.tiles.HeadsUpNotificationsTileService" tools:node="remove" />
+        <service android:name=".services.tiles.TapToWakeTileService" tools:node="remove" />
+        <service android:name=".services.tiles.NotificationLightingTileService" tools:node="remove" />
+        <service android:name=".services.tiles.DynamicNightLightTileService" tools:node="remove" />
+        <service android:name=".services.tiles.DuoTileService" tools:node="remove" />
+        <service android:name=".services.tiles.IslandTileService" tools:node="remove" />
+        <service android:name=".services.tiles.SmartPixelsTileService" tools:node="remove" />
+        <service android:name=".services.tiles.EssentialsOnDisplayTileService" tools:node="remove" />
+        <service android:name=".services.tiles.ScreenLockedSecurityTileService" tools:node="remove" />
+        <service android:name=".services.tiles.AppLockTileService" tools:node="remove" />
+        <service android:name=".services.tiles.FlashlightPulseTileService" tools:node="remove" />
+        <service android:name=".services.tiles.FlashlightTileService" tools:node="remove" />
+        <service android:name=".services.tiles.NfcTileService" tools:node="remove" />
+        <service android:name=".services.tiles.StayAwakeTileService" tools:node="remove" />
+        <service android:name=".services.tiles.AdaptiveBrightnessTileService" tools:node="remove" />
+        <service android:name=".services.tiles.HapticsTileService" tools:node="remove" />
+        <service android:name=".services.tiles.DataSimTileService" tools:node="remove" />
+        <service android:name=".services.tiles.MapsPowerSavingTileService" tools:node="remove" />
+        <service android:name=".services.tiles.PrivateDnsTileService" tools:node="remove" />
+        <service android:name=".services.tiles.UsbDebuggingTileService" tools:node="remove" />
+        <service android:name=".services.tiles.ColorPickerTileService" tools:node="remove" />
+        <service android:name=".services.tiles.DefaultLauncherTileService" tools:node="remove" />
+        <service android:name=".services.tiles.DeveloperOptionsTileService" tools:node="remove" />
+        <service android:name=".services.tiles.BatteryNotificationTileService" tools:node="remove" />
+        <service android:name=".services.tiles.ChargeQuickTileService" tools:node="remove" />
+        <service android:name=".services.tiles.AlwaysOnDisplayTileService" tools:node="remove" />
+        <service android:name=".services.tiles.PocketModeTileService" tools:node="remove" />
+        <service android:name=".services.tiles.ScaleAnimationsTileService" tools:node="remove" />
+        <service android:name=".services.tiles.RefreshRateTileService" tools:node="remove" />
+        <service android:name=".services.tiles.RestartSystemUiTileService" tools:node="remove" />
+        <service android:name=".services.tiles.LockdownTileService" tools:node="remove" />
+        <service android:name=".services.tiles.UrlShortenerTileService" tools:node="remove" />
+
+        <!-- Stripped Bare Essentials entrypoint -->
+        <activity
+            android:name=".BareMainActivity"
+            android:exported="true"
+            android:label="Bare Essentials"
+            android:theme="@style/Theme.Essentials.Splash"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

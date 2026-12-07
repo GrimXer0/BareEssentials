@@ -189,6 +189,8 @@ class DIYViewModel(
                 "WifiDisconnected" -> Trigger.WifiDisconnected()
                 "AndroidAutoConnected" -> Trigger.AndroidAutoConnected
                 "AndroidAutoDisconnected" -> Trigger.AndroidAutoDisconnected
+                "IntentReceived" -> Trigger.IntentReceived(action = suggestion.intentAction ?: "")
+                "AppShortcut" -> Trigger.AppShortcut(label = suggestion.shortcutLabel ?: suggestion.title)
                 else -> if (type == Automation.Type.TRIGGER) Trigger.ScreenOff else null
             }
 
@@ -269,6 +271,26 @@ class DIYViewModel(
                         )
 
                     "Keyboard" -> Action.Keyboard(suggestion.keyboard)
+                    "RunAdbCommand" -> Action.RunAdbCommand(command = suggestion.adbCommand ?: "")
+                    "SendIntent" ->
+                        Action.SendIntent(
+                            action = suggestion.intentAction ?: "",
+                            packageName = suggestion.targetPackageName ?: "",
+                            targetType =
+                                when (suggestion.intentTargetType?.uppercase()) {
+                                    "ACTIVITY" -> Action.IntentTargetType.ACTIVITY
+                                    "SERVICE" -> Action.IntentTargetType.SERVICE
+                                    else -> Action.IntentTargetType.BROADCAST
+                                },
+                        )
+                    "PlayMediaInApp" ->
+                        Action.PlayMediaInApp(
+                            packageName = suggestion.targetPackageName ?: suggestion.selectedApps.firstOrNull() ?: "",
+                        )
+                    "SetLauncher" ->
+                        Action.SetLauncher(
+                            packageName = suggestion.targetPackageName ?: suggestion.selectedApps.firstOrNull() ?: "",
+                        )
 
                     else -> null
                 }

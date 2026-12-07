@@ -125,6 +125,23 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+            buildConfigField("String", "UPDATE_REPO", "\"sameerasw/essentials\"")
+            buildConfigField("String", "UPDATE_JSON_URL", "\"https://sameerasw.com/essentials-update.json\"")
+        }
+        create("bare") {
+            dimension = "edition"
+            applicationIdSuffix = ".bare"
+            versionNameSuffix = "-bare"
+            buildConfigField("String", "UPDATE_REPO", "\"GrimXer0/BareEssentials\"")
+            buildConfigField("String", "UPDATE_JSON_URL", "\"\"")
+            proguardFile("proguard-rules-bare.pro")
+        }
+    }
+
     buildTypes {
 //        optimized dev build
 //           debug {

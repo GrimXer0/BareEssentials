@@ -26,6 +26,7 @@ import com.sameerasw.essentials.services.automation.modules.LocationModule
 import com.sameerasw.essentials.services.automation.modules.PowerModule
 import com.sameerasw.essentials.services.automation.modules.TimeModule
 import com.sameerasw.essentials.services.automation.modules.CalendarModule
+import com.sameerasw.essentials.services.automation.modules.IntentModule
 import com.sameerasw.essentials.services.automation.modules.WifiModule
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -119,6 +120,7 @@ object AutomationManager {
         val notificationAutomations = mutableListOf<Automation>()
         val locationAutomations = mutableListOf<Automation>()
         val androidAutoAutomations = mutableListOf<Automation>()
+        val intentAutomations = mutableListOf<Automation>()
 
         enabledAutomations.forEach { automation ->
             when (automation.type) {
@@ -162,6 +164,11 @@ object AutomationManager {
                         is Trigger.AndroidAutoConnected, is Trigger.AndroidAutoDisconnected -> {
                             requiredModuleIds.add(AndroidAutoModule.ID)
                             androidAutoAutomations.add(automation)
+                        }
+
+                        is Trigger.IntentReceived -> {
+                            requiredModuleIds.add(IntentModule.ID)
+                            intentAutomations.add(automation)
                         }
 
                         else -> {}
@@ -321,6 +328,16 @@ object AutomationManager {
             module.updateAutomations(androidAutoAutomations)
         } else {
             activeModules.remove(AndroidAutoModule.ID)?.stop(context)
+        }
+
+        if (requiredModuleIds.contains(IntentModule.ID)) {
+            val module =
+                activeModules.getOrPut(IntentModule.ID) {
+                    IntentModule().also { it.start(context) }
+                }
+            module.updateAutomations(intentAutomations)
+        } else {
+            activeModules.remove(IntentModule.ID)?.stop(context)
         }
     }
 

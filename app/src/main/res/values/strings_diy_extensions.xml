@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DIY Extensions: ADB Action, Intent Trigger/Action, App Shortcut Trigger -->
+    <string name="diy_action_adb_command">Run ADB Command</string>
+    <string name="diy_action_adb_command_hint">Shell command (e.g. settings put global ...)</string>
+    <string name="diy_action_adb_command_desc">Runs a shell command using Shizuku or Root privileges.</string>
+
+    <string name="diy_action_send_intent">Send Intent</string>
+    <string name="diy_action_send_intent_action_hint">Intent Action (e.g. com.example.ACTION)</string>
+    <string name="diy_action_send_intent_package_hint">Target Package (optional)</string>
+    <string name="diy_action_send_intent_class_hint">Target Class (optional)</string>
+    <string name="diy_action_send_intent_data_hint">Data URI (optional)</string>
+    <string name="diy_action_send_intent_extras_hint">Extras (key=value, one per line)</string>
+    <string name="diy_action_send_intent_target_broadcast">Broadcast</string>
+    <string name="diy_action_send_intent_target_activity">Activity</string>
+    <string name="diy_action_send_intent_target_service">Service</string>
+
+    <string name="diy_trigger_intent_received">Intent Received</string>
+    <string name="diy_trigger_intent_action_hint">Broadcast Action (e.g. com.example.MY_EVENT)</string>
+    <string name="diy_trigger_intent_extra_key_hint">Extra Key filter (optional)</string>
+    <string name="diy_trigger_intent_extra_value_hint">Extra Value filter (optional)</string>
+
+    <string name="diy_trigger_app_shortcut">App Shortcut</string>
+    <string name="diy_trigger_app_shortcut_label_hint">Shortcut Label (e.g. Night Routine)</string>
+    <string name="diy_trigger_app_shortcut_pin">Pin to Home Screen</string>
+    <string name="diy_trigger_app_shortcut_pinned">Shortcut pin requested</string>
+    <string name="diy_trigger_app_shortcut_pin_unsupported">Launcher does not support pinning shortcuts</string>
+
+    <string name="diy_action_play_media_in_app">Play Media in App</string>
+    <string name="diy_action_play_media_select_app">Choose App</string>
+    <string name="diy_action_play_media_launch_if_inactive">Launch app if not running</string>
+
+    <string name="diy_action_set_launcher">Set Default Launcher</string>
+    <string name="diy_action_set_launcher_go_home">Go to Home screen after switching</string>
+    <string name="diy_action_set_launcher_empty">No launchers found</string>
+</resources>

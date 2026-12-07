@@ -59,6 +59,10 @@ import com.sameerasw.essentials.ui.core.sheets.ScreenOffSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.OpenActivityPicker
 import com.sameerasw.essentials.ui.core.sheets.SingleAppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.WaitSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.AdbCommandSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.PlayMediaInAppSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.SendIntentSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.SetLauncherSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.SendNotificationSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.formatWait
 import com.sameerasw.essentials.ui.core.sheets.ChargingModeSettingsSheet
@@ -114,6 +118,10 @@ fun ActionSequenceEditor(
     var showHilightSettings by remember { mutableStateOf(false) }
     var showWaitSettings by remember { mutableStateOf(false) }
     var showSendNotificationSettings by remember { mutableStateOf(false) }
+    var showAdbCommandSettings by remember { mutableStateOf(false) }
+    var showSendIntentSettings by remember { mutableStateOf(false) }
+    var showPlayMediaInAppSettings by remember { mutableStateOf(false) }
+    var showSetLauncherSettings by remember { mutableStateOf(false) }
     var configAction by remember { mutableStateOf<Action?>(null) }
     var configIndex by remember { mutableStateOf<Int?>(null) }
     var showAddActionSheet by remember { mutableStateOf(false) }
@@ -228,6 +236,10 @@ fun ActionSequenceEditor(
             is Action.CustomSettings -> showCustomSettingsSettings = true
             is Action.Wait -> showWaitSettings = true
             is Action.SendNotification -> showSendNotificationSettings = true
+            is Action.RunAdbCommand -> showAdbCommandSettings = true
+            is Action.SendIntent -> showSendIntentSettings = true
+            is Action.PlayMediaInApp -> showPlayMediaInAppSettings = true
+            is Action.SetLauncher -> showSetLauncherSettings = true
             else -> {}
         }
     }
@@ -651,6 +663,54 @@ fun ActionSequenceEditor(
         )
     }
 
+    if (showAdbCommandSettings && configAction is Action.RunAdbCommand) {
+        AdbCommandSettingsSheet(
+            initialAction = configAction as Action.RunAdbCommand,
+            onDismiss = { showAdbCommandSettings = false },
+            onSave = { newAction ->
+                showAdbCommandSettings = false
+                onActionSelected(newAction)
+                configAction = null
+            },
+        )
+    }
+
+    if (showSendIntentSettings && configAction is Action.SendIntent) {
+        SendIntentSettingsSheet(
+            initialAction = configAction as Action.SendIntent,
+            onDismiss = { showSendIntentSettings = false },
+            onSave = { newAction ->
+                showSendIntentSettings = false
+                onActionSelected(newAction)
+                configAction = null
+            },
+        )
+    }
+
+    if (showPlayMediaInAppSettings && configAction is Action.PlayMediaInApp) {
+        PlayMediaInAppSettingsSheet(
+            initialAction = configAction as Action.PlayMediaInApp,
+            onDismiss = { showPlayMediaInAppSettings = false },
+            onSave = { newAction ->
+                showPlayMediaInAppSettings = false
+                onActionSelected(newAction)
+                configAction = null
+            },
+        )
+    }
+
+    if (showSetLauncherSettings && configAction is Action.SetLauncher) {
+        SetLauncherSettingsSheet(
+            initialAction = configAction as Action.SetLauncher,
+            onDismiss = { showSetLauncherSettings = false },
+            onSave = { newAction ->
+                showSetLauncherSettings = false
+                onActionSelected(newAction)
+                configAction = null
+            },
+        )
+    }
+
     if (showPermissionSheet) {
         val permissionItems =
             com.sameerasw.essentials.utils.PermissionUIHelper.getPermissionItems(
@@ -688,6 +748,10 @@ private fun RemapSequenceItem(
             when {
                 action is Action.Wait -> "$baseTitle · ${formatWait(action.seconds)}"
                 action is Action.SendNotification && action.notificationTitle.isNotBlank() -> "$baseTitle · ${action.notificationTitle}"
+                action is Action.RunAdbCommand && action.command.isNotBlank() -> "$baseTitle · ${action.command}"
+                action is Action.SendIntent && action.action.isNotBlank() -> "$baseTitle · ${action.action}"
+                action is Action.PlayMediaInApp && (action.appName.isNotBlank() || action.packageName.isNotBlank()) -> "$baseTitle · ${action.appName.ifBlank { action.packageName }}"
+                action is Action.SetLauncher && (action.appName.isNotBlank() || action.packageName.isNotBlank()) -> "$baseTitle · ${action.appName.ifBlank { action.packageName }}"
                 else -> baseTitle
             }
         }

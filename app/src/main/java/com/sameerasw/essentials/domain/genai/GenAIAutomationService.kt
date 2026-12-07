@@ -106,9 +106,9 @@ object GenAIAutomationService {
                     {
                       "type": "TRIGGER" or "STATE" or "APP",
                       "title": "Short descriptive title",
-                      "triggerType": "ScreenOff" or "ScreenOn" or "DeviceUnlock" or "ChargerConnected" or "ChargerDisconnected" or "PowerSavingOn" or "PowerSavingOff" or "Schedule" or "BluetoothConnected" or "BluetoothDisconnected" or "WifiConnected" or "WifiDisconnected" or "AndroidAutoConnected" or "AndroidAutoDisconnected",
+                      "triggerType": "ScreenOff" or "ScreenOn" or "DeviceUnlock" or "ChargerConnected" or "ChargerDisconnected" or "PowerSavingOn" or "PowerSavingOff" or "Schedule" or "BluetoothConnected" or "BluetoothDisconnected" or "WifiConnected" or "WifiDisconnected" or "AndroidAutoConnected" or "AndroidAutoDisconnected" or "IntentReceived" or "AppShortcut",
                       "stateType": "Charging" or "ScreenOn" or "PowerSaving" or "TimePeriod",
-                      "actionTypes": ["HapticVibration", "ShowNotification", "RemoveNotification", "TurnOnFlashlight", "TurnOffFlashlight", "ToggleFlashlight", "DimWallpaper", "DeviceEffects", "SoundMode", "TurnOnLowPower", "TurnOffLowPower", "ScreenOff", "MediaPlayPause", "MediaNext", "MediaPrevious", "AIAssistant", "TakeScreenshot", "ToggleMediaVolume", "LikeCurrentSong", "OpenNowPlayingApp", "CircleToSearch", "PinApp", "SplitScreen", "SometimesEssentials", "FreezeTag"],
+                      "actionTypes": ["HapticVibration", "ShowNotification", "RemoveNotification", "TurnOnFlashlight", "TurnOffFlashlight", "ToggleFlashlight", "DimWallpaper", "DeviceEffects", "SoundMode", "TurnOnLowPower", "TurnOffLowPower", "ScreenOff", "MediaPlayPause", "MediaNext", "MediaPrevious", "AIAssistant", "TakeScreenshot", "ToggleMediaVolume", "LikeCurrentSong", "OpenNowPlayingApp", "CircleToSearch", "PinApp", "SplitScreen", "SometimesEssentials", "FreezeTag", "RunAdbCommand", "SendIntent", "PlayMediaInApp", "SetLauncher"],
                       "explanation": "Brief 1-2 sentence description of what this automation does",
                       "hour": null or integer (0-23 for Schedule trigger or start time of TimePeriod state),
                       "minute": null or integer (0-59 for Schedule trigger or start time of TimePeriod state),
@@ -124,7 +124,12 @@ object GenAIAutomationService {
                       "notificationLightingEnabled": null or boolean (used for SometimesEssentials action),
                       "smartPixelsEnabled": null or boolean (used to turn Smart Pixels on or off in SometimesEssentials action),
                       "dimWallpaperAmount": null or float 0.0 to 1.0 (used for DimWallpaper action),
-                      "selectedApps": array of package names (e.g. ["com.instagram.android"] when user specifies apps for APP type automation)
+                      "selectedApps": array of package names (e.g. ["com.instagram.android"] when user specifies apps for APP type automation),
+                      "adbCommand": null or shell command string (for RunAdbCommand action),
+                      "intentAction": null or intent action string (for IntentReceived trigger or SendIntent action),
+                      "targetPackageName": null or package name (for SendIntent, PlayMediaInApp, or SetLauncher),
+                      "intentTargetType": null or "BROADCAST" or "ACTIVITY" or "SERVICE" (for SendIntent action),
+                      "shortcutLabel": null or shortcut label string (for AppShortcut trigger)
                     }
 
                     Rules:

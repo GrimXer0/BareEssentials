@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.domain.diy
 
 import android.os.Build
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.utils.DeviceUtils
 
@@ -75,6 +76,7 @@ object ActionRegistry {
                 Action.PinApp,
                 Action.SplitScreen,
                 Action.Keyboard(),
+                Action.SetLauncher(),
                 Action.OpenCamera,
                 Action.OpenVideoCamera,
                 Action.OpenQrScanner,
@@ -90,6 +92,8 @@ object ActionRegistry {
                 add(Action.TurnOffLowPower)
                 add(Action.SetChargingMode())
                 add(Action.CustomSettings())
+                add(Action.RunAdbCommand())
+                add(Action.SendIntent())
                 add(Action.Wait())
                 add(Action.SendNotification())
                 add(Action.CircleToSearch())
@@ -113,6 +117,7 @@ object ActionRegistry {
                 add(Action.ToggleMediaVolume)
                 add(Action.SetVolume())
                 add(Action.MediaPlayPause)
+                add(Action.PlayMediaInApp())
                 add(Action.MediaNext)
                 add(Action.MediaPrevious)
                 add(Action.LikeCurrentSong)
@@ -127,14 +132,16 @@ object ActionRegistry {
                 Action.EssentialSearch,
             )
 
-        return listOf(
-            ActionCategory(R.string.diy_category_connectivity, connectivityActions),
-            ActionCategory(R.string.diy_category_display, displayActions),
-            ActionCategory(R.string.diy_category_apps, appsActions),
-            ActionCategory(R.string.diy_category_system, systemActions),
-            ActionCategory(R.string.diy_category_sound_media, soundMediaActions),
-            ActionCategory(R.string.diy_category_essentials, essentialsActions),
-        )
+        return buildList {
+            add(ActionCategory(R.string.diy_category_connectivity, connectivityActions))
+            add(ActionCategory(R.string.diy_category_display, displayActions))
+            add(ActionCategory(R.string.diy_category_apps, appsActions))
+            add(ActionCategory(R.string.diy_category_system, systemActions))
+            add(ActionCategory(R.string.diy_category_sound_media, soundMediaActions))
+            if (BuildConfig.FLAVOR != "bare") {
+                add(ActionCategory(R.string.diy_category_essentials, essentialsActions))
+            }
+        }
     }
 
     fun getLockscreenCategories(sdkInt: Int = Build.VERSION.SDK_INT): List<ActionCategory> =
