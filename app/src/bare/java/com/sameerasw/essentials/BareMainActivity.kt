@@ -452,18 +452,10 @@ class BareMainActivity : AppCompatActivity() {
                                     modifier = Modifier.fillMaxSize(),
                                     contentPadding = contentPadding,
                                     onGetStartedClick = {
-                                        startActivity(
-                                            Intent(context, FeatureSettingsActivity::class.java).apply {
-                                                putExtra("feature", "Freeze")
-                                            },
-                                        )
+                                        navViewModel.navigate(AppRoute.FeatureSettings("Freeze"))
                                     },
                                     onSettingsClick = {
-                                        startActivity(
-                                            Intent(context, FeatureSettingsActivity::class.java).apply {
-                                                putExtra("feature", "Freeze")
-                                            },
-                                        )
+                                        navViewModel.navigate(AppRoute.FeatureSettings("Freeze"))
                                     },
                                     searchQuery = freezeSearchQuery,
                                     searchSubmitSignal = freezeSearchSubmitSignal,
@@ -1025,40 +1017,46 @@ class BareMainActivity : AppCompatActivity() {
                                             }
                                             entry<AppRoute.AutomationEditor>(metadata = { mapOf(ROUTE_METADATA_KEY to it) }) { route ->
                                                 UnderlayBlur(route = route, backStack = backStack, lastNavWasPop = navViewModel.lastNavWasPop) {
-                                                    Box(
-                                                        modifier = Modifier
-                                                            .fillMaxSize()
-                                                            .background(MaterialTheme.colorScheme.surfaceContainer),
-                                                    ) {
-                                                        AutomationEditorScreen(
+                                                    CompositionLocalProvider(LocalViewModelStoreOwner provides this@BareMainActivity) {
+                                                        Box(
+                                                            modifier = Modifier
+                                                                .fillMaxSize()
+                                                                .background(MaterialTheme.colorScheme.surfaceContainer),
+                                                        ) {
+                                                            AutomationEditorScreen(
+                                                                route = route,
+                                                                onBack = { navViewModel.pop() },
+                                                            )
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            entry<AppRoute.ModeEditor>(metadata = { mapOf(ROUTE_METADATA_KEY to it) }) { route ->
+                                                UnderlayBlur(route = route, backStack = backStack, lastNavWasPop = navViewModel.lastNavWasPop) {
+                                                    CompositionLocalProvider(LocalViewModelStoreOwner provides this@BareMainActivity) {
+                                                        ModeEditorScreen(
                                                             route = route,
                                                             onBack = { navViewModel.pop() },
                                                         )
                                                     }
                                                 }
                                             }
-                                            entry<AppRoute.ModeEditor>(metadata = { mapOf(ROUTE_METADATA_KEY to it) }) { route ->
-                                                UnderlayBlur(route = route, backStack = backStack, lastNavWasPop = navViewModel.lastNavWasPop) {
-                                                    ModeEditorScreen(
-                                                        route = route,
-                                                        onBack = { navViewModel.pop() },
-                                                    )
-                                                }
-                                            }
                                             entry<AppRoute.FeatureSettings>(metadata = { mapOf(ROUTE_METADATA_KEY to it) }) { route ->
                                                 UnderlayBlur(route = route, backStack = backStack, lastNavWasPop = navViewModel.lastNavWasPop) {
-                                                    Box(
-                                                        modifier = Modifier
-                                                            .fillMaxSize()
-                                                            .background(MaterialTheme.colorScheme.surfaceContainer),
-                                                    ) {
-                                                        BareFeatureSettingsScreen(
-                                                            route = route,
-                                                            onBack = { navViewModel.pop() },
-                                                            onNavigateToFeature = { id ->
-                                                                navViewModel.navigate(AppRoute.FeatureSettings(id))
-                                                            },
-                                                        )
+                                                    CompositionLocalProvider(LocalViewModelStoreOwner provides this@BareMainActivity) {
+                                                        Box(
+                                                            modifier = Modifier
+                                                                .fillMaxSize()
+                                                                .background(MaterialTheme.colorScheme.surfaceContainer),
+                                                        ) {
+                                                            BareFeatureSettingsScreen(
+                                                                route = route,
+                                                                onBack = { navViewModel.pop() },
+                                                                onNavigateToFeature = { id ->
+                                                                    navViewModel.navigate(AppRoute.FeatureSettings(id))
+                                                                },
+                                                            )
+                                                        }
                                                     }
                                                 }
                                             }

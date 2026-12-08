@@ -57,6 +57,7 @@ fun BareFeatureSettingsScreen(
 ) {
     val context = LocalContext.current
     val viewModel: MainViewModel = viewModel()
+    remember(context) { viewModel.check(context) }
     val featureId = route.featureId
     val highlightSetting = route.highlightSetting
     val featureObj = remember(featureId) { FeatureRegistry.ALL_FEATURES.find { it.id == featureId } }
