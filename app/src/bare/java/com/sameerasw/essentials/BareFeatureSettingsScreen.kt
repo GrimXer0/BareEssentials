@@ -34,6 +34,7 @@ import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.essentials.ui.core.cards.FeatureCard
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.FeatureHelpSheet
+import com.sameerasw.essentials.ui.core.sheets.PerAppFreezeModeSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.features.system.FreezeSettingsUI
 import com.sameerasw.essentials.ui.features.security.AppOpsSettingsUI
@@ -194,9 +195,31 @@ fun BareFeatureSettingsScreen(
                 }
 
                 "Freeze" -> {
+                    var showPerAppFreezeSheet by remember { mutableStateOf(false) }
+                    if (showPerAppFreezeSheet) {
+                        PerAppFreezeModeSheet(
+                            viewModel = viewModel,
+                            onDismiss = { showPerAppFreezeSheet = false },
+                        )
+                    }
+                    RoundedCardContainer(
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+                        spacing = 2.dp,
+                    ) {
+                        FeatureCard(
+                            title = R.string.freeze_per_app_mode_title,
+                            description = R.string.freeze_per_app_mode_desc,
+                            iconRes = R.drawable.rounded_mode_cool_24,
+                            isEnabled = true,
+                            showToggle = false,
+                            hasMoreSettings = true,
+                            onToggle = {},
+                            onClick = { showPerAppFreezeSheet = true },
+                        )
+                    }
                     FreezeSettingsUI(
                         viewModel = viewModel,
-                        modifier = Modifier.padding(top = 16.dp),
+                        modifier = Modifier.padding(top = 8.dp),
                         highlightKey = highlightSetting,
                     )
                 }

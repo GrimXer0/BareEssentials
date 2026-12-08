@@ -37,8 +37,7 @@ object FreezeManager {
         context: Context,
         packageName: String,
     ): Boolean {
-        val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
-        val mode = prefs.getInt("freeze_mode", 0) // 0: FREEZE, 1: SUSPEND
+        val mode = PerAppFreezeModeStore.effectiveMode(context, packageName) // 0: FREEZE, 1: SUSPEND
 
         return if (mode == 1) {
             suspendApp(context, packageName)
@@ -59,8 +58,7 @@ object FreezeManager {
         context: Context,
         packageName: String,
     ): Boolean {
-        val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
-        val mode = prefs.getInt("freeze_mode", 0)
+        val mode = PerAppFreezeModeStore.effectiveMode(context, packageName)
 
         return if (mode == 1) {
             unsuspendApp(context, packageName)

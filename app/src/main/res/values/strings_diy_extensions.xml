@@ -33,4 +33,12 @@
     <string name="diy_action_set_launcher">Set Default Launcher</string>
     <string name="diy_action_set_launcher_go_home">Go to Home screen after switching</string>
     <string name="diy_action_set_launcher_empty">No launchers found</string>
+
+    <string name="diy_action_set_freeze_mode">Set Freeze Mode</string>
+    <string name="diy_freeze_mode_default">Default</string>
+    <string name="diy_freeze_mode_disable">Disable (Hide)</string>
+    <string name="diy_freeze_mode_suspend">Suspend (Gray out)</string>
+    <string name="freeze_per_app_mode_title">Per-App Freeze Mode</string>
+    <string name="freeze_per_app_mode_desc">Override Disable or Suspend (grayed out) per app</string>
+    <string name="freeze_per_app_mode_empty">No apps picked for Freeze yet</string>
 </resources>

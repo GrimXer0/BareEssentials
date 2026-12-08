@@ -180,6 +180,7 @@ object CombinedActionExecutor {
                 is Action.SendIntent -> DiyExtensionExecutor.sendIntent(context, action)
                 is Action.PlayMediaInApp -> DiyExtensionExecutor.playMediaInApp(context, action)
                 is Action.SetLauncher -> DiyExtensionExecutor.setLauncher(context, action)
+                is Action.SetFreezeMode -> DiyExtensionExecutor.setFreezeMode(context, action)
                 is Action.TurnOffLowPower -> setLowPowerMode(context, false)
                 is Action.SetChargingMode ->
                     com.sameerasw.essentials.utils.battery.ChargingModeUtil

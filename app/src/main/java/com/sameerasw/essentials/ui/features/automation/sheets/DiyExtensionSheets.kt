@@ -35,6 +35,8 @@ import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.diy.Trigger
 import com.sameerasw.essentials.ui.activities.DiyShortcutActivity
 import com.sameerasw.essentials.utils.LauncherUtils
+import com.sameerasw.essentials.utils.PerAppFreezeModeStore
+import com.sameerasw.essentials.viewmodels.MainViewModel
 import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -477,6 +479,128 @@ fun SetLauncherSettingsSheet(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.action_save))
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SetFreezeModeSettingsSheet(
+    initialAction: Action.SetFreezeMode,
+    onDismiss: () -> Unit,
+    onSave: (Action.SetFreezeMode) -> Unit,
+) {
+    var suspend by remember(initialAction) { mutableStateOf(initialAction.suspend) }
+
+    EssentialsBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.diy_action_set_freeze_mode),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilterChip(
+                    selected = !suspend,
+                    onClick = { suspend = false },
+                    label = { Text(stringResource(R.string.diy_freeze_mode_disable)) },
+                )
+                FilterChip(
+                    selected = suspend,
+                    onClick = { suspend = true },
+                    label = { Text(stringResource(R.string.diy_freeze_mode_suspend)) },
+                )
+            }
+            Button(
+                onClick = { onSave(Action.SetFreezeMode(suspend = suspend)) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.action_save))
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PerAppFreezeModeSheet(
+    viewModel: MainViewModel,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val pickedApps by viewModel.freezePickedApps
+    var overrides by remember { mutableStateOf(PerAppFreezeModeStore.getAll(context)) }
+
+    EssentialsBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.freeze_per_app_mode_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            Text(
+                text = stringResource(R.string.freeze_per_app_mode_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (pickedApps.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.freeze_per_app_mode_empty),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 12.dp),
+                )
+            } else {
+                pickedApps.forEach { app ->
+                    val current = overrides[app.packageName]
+                    val label = when (current) {
+                        0 -> stringResource(R.string.diy_freeze_mode_disable)
+                        1 -> stringResource(R.string.diy_freeze_mode_suspend)
+                        else -> stringResource(R.string.diy_freeze_mode_default)
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                            Text(text = app.appName, style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                text = app.packageName,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        FilterChip(
+                            selected = current != null,
+                            onClick = {
+                                val next: Int? = when (current) {
+                                    null -> 1
+                                    1 -> 0
+                                    else -> null
+                                }
+                                PerAppFreezeModeStore.setOverride(context, app.packageName, next)
+                                overrides = PerAppFreezeModeStore.getAll(context)
+                            },
+                            label = { Text(label) },
+                        )
+                    }
+                }
             }
         }
     }

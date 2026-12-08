@@ -130,6 +130,16 @@ object DiyExtensionExecutor {
         }
     }
 
+    fun setFreezeMode(
+        context: Context,
+        action: Action.SetFreezeMode,
+    ) {
+        context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
+            .edit()
+            .putInt("freeze_mode", if (action.suspend) 1 else 0)
+            .apply()
+    }
+
     private fun tryPlayViaActiveSession(
         context: Context,
         packageName: String,

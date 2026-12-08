@@ -869,4 +869,13 @@ sealed interface Action {
         override val permissions: List<String> get() = listOf("SHIZUKU", "ROOT")
         override val isConfigurable: Boolean get() = true
     }
+
+    @Keep
+    data class SetFreezeMode(
+        @SerializedName("suspend") val suspend: Boolean = true,
+    ) : Action {
+        override val title: Int get() = R.string.diy_action_set_freeze_mode
+        override val icon: Int get() = R.drawable.rounded_mode_cool_24
+        override val isConfigurable: Boolean get() = true
+    }
 }

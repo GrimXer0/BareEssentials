@@ -62,6 +62,7 @@ import com.sameerasw.essentials.ui.core.sheets.WaitSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.AdbCommandSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.PlayMediaInAppSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.SendIntentSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.SetFreezeModeSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.SetLauncherSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.SendNotificationSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.formatWait
@@ -122,6 +123,7 @@ fun ActionSequenceEditor(
     var showSendIntentSettings by remember { mutableStateOf(false) }
     var showPlayMediaInAppSettings by remember { mutableStateOf(false) }
     var showSetLauncherSettings by remember { mutableStateOf(false) }
+    var showSetFreezeModeSettings by remember { mutableStateOf(false) }
     var configAction by remember { mutableStateOf<Action?>(null) }
     var configIndex by remember { mutableStateOf<Int?>(null) }
     var showAddActionSheet by remember { mutableStateOf(false) }
@@ -240,6 +242,7 @@ fun ActionSequenceEditor(
             is Action.SendIntent -> showSendIntentSettings = true
             is Action.PlayMediaInApp -> showPlayMediaInAppSettings = true
             is Action.SetLauncher -> showSetLauncherSettings = true
+            is Action.SetFreezeMode -> showSetFreezeModeSettings = true
             else -> {}
         }
     }
@@ -705,6 +708,18 @@ fun ActionSequenceEditor(
             onDismiss = { showSetLauncherSettings = false },
             onSave = { newAction ->
                 showSetLauncherSettings = false
+                onActionSelected(newAction)
+                configAction = null
+            },
+        )
+    }
+
+    if (showSetFreezeModeSettings && configAction is Action.SetFreezeMode) {
+        SetFreezeModeSettingsSheet(
+            initialAction = configAction as Action.SetFreezeMode,
+            onDismiss = { showSetFreezeModeSettings = false },
+            onSave = { newAction ->
+                showSetFreezeModeSettings = false
                 onActionSelected(newAction)
                 configAction = null
             },
