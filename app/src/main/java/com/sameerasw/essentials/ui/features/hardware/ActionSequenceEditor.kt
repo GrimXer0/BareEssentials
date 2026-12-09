@@ -61,8 +61,8 @@ import com.sameerasw.essentials.ui.core.sheets.SingleAppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.WaitSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.AdbCommandSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.PlayMediaInAppSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.FreezeAppsConfigSheet
 import com.sameerasw.essentials.ui.core.sheets.SendIntentSettingsSheet
-import com.sameerasw.essentials.ui.core.sheets.SetFreezeModeSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.SetLauncherSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.SendNotificationSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.formatWait
@@ -123,7 +123,6 @@ fun ActionSequenceEditor(
     var showSendIntentSettings by remember { mutableStateOf(false) }
     var showPlayMediaInAppSettings by remember { mutableStateOf(false) }
     var showSetLauncherSettings by remember { mutableStateOf(false) }
-    var showSetFreezeModeSettings by remember { mutableStateOf(false) }
     var configAction by remember { mutableStateOf<Action?>(null) }
     var configIndex by remember { mutableStateOf<Int?>(null) }
     var showAddActionSheet by remember { mutableStateOf(false) }
@@ -242,7 +241,6 @@ fun ActionSequenceEditor(
             is Action.SendIntent -> showSendIntentSettings = true
             is Action.PlayMediaInApp -> showPlayMediaInAppSettings = true
             is Action.SetLauncher -> showSetLauncherSettings = true
-            is Action.SetFreezeMode -> showSetFreezeModeSettings = true
             else -> {}
         }
     }
@@ -593,28 +591,33 @@ fun ActionSequenceEditor(
     }
 
     if (showFreezeAppsSettings && (configAction is Action.FreezeApps || configAction is Action.UnfreezeApps)) {
-        AppSelectionSheet(
+        val currentAction = configAction
+        FreezeAppsConfigSheet(
+            titleRes = currentAction!!.title,
+            initialPackageNames = when (currentAction) {
+                is Action.FreezeApps -> currentAction.packageNames
+                is Action.UnfreezeApps -> currentAction.packageNames
+                else -> emptyList()
+            },
+            initialFreezeMode = when (currentAction) {
+                is Action.FreezeApps -> currentAction.freezeMode
+                is Action.UnfreezeApps -> currentAction.freezeMode
+                else -> null
+            },
             restrictSystemApps = !viewModel.isEnableUnsupportedFeatures.value,
-            showInvertSelection = false,
-            onDismissRequest = {
-                val finalAction =
-                    when (val action = configAction) {
-                        is Action.FreezeApps -> action.copy(packageNames = temporarySelectedAppsForAction)
-                        is Action.UnfreezeApps -> action.copy(packageNames = temporarySelectedAppsForAction)
-                        else -> configAction
-                    }
-                if (finalAction != null) {
-                    onActionSelected(finalAction)
-                }
+            onDismiss = {
                 showFreezeAppsSettings = false
                 configAction = null
             },
-            onLoadApps = {
-                temporarySelectedAppsForAction.map { AppSelection(it, true) }
-            },
-            onSaveApps = { _, selections ->
-                temporarySelectedAppsForAction =
-                    selections.filter { it.isEnabled }.map { it.packageName }
+            onSave = { pkgs, mode ->
+                val finalAction = when (currentAction) {
+                    is Action.FreezeApps -> currentAction.copy(packageNames = pkgs, freezeMode = mode)
+                    is Action.UnfreezeApps -> currentAction.copy(packageNames = pkgs, freezeMode = mode)
+                    else -> currentAction
+                }
+                onActionSelected(finalAction)
+                showFreezeAppsSettings = false
+                configAction = null
             },
         )
     }
@@ -708,18 +711,6 @@ fun ActionSequenceEditor(
             onDismiss = { showSetLauncherSettings = false },
             onSave = { newAction ->
                 showSetLauncherSettings = false
-                onActionSelected(newAction)
-                configAction = null
-            },
-        )
-    }
-
-    if (showSetFreezeModeSettings && configAction is Action.SetFreezeMode) {
-        SetFreezeModeSettingsSheet(
-            initialAction = configAction as Action.SetFreezeMode,
-            onDismiss = { showSetFreezeModeSettings = false },
-            onSave = { newAction ->
-                showSetFreezeModeSettings = false
                 onActionSelected(newAction)
                 configAction = null
             },

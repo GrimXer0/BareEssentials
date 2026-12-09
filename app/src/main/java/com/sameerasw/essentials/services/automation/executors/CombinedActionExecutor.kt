@@ -180,7 +180,6 @@ object CombinedActionExecutor {
                 is Action.SendIntent -> DiyExtensionExecutor.sendIntent(context, action)
                 is Action.PlayMediaInApp -> DiyExtensionExecutor.playMediaInApp(context, action)
                 is Action.SetLauncher -> DiyExtensionExecutor.setLauncher(context, action)
-                is Action.SetFreezeMode -> DiyExtensionExecutor.setFreezeMode(context, action)
                 is Action.TurnOffLowPower -> setLowPowerMode(context, false)
                 is Action.SetChargingMode ->
                     com.sameerasw.essentials.utils.battery.ChargingModeUtil
@@ -834,11 +833,12 @@ object CombinedActionExecutor {
                         matchingPackages.forEach { pkg ->
                             if (action.mode == "Freeze") {
                                 com.sameerasw.essentials.utils.FreezeManager
-                                    .freezeApp(context, pkg)
+                                    .freezeApp(context, pkg, action.freezeMode)
                             } else {
                                 com.sameerasw.essentials.utils.FreezeManager.unfreezeApp(
                                     context,
                                     pkg,
+                                    action.freezeMode,
                                 )
                             }
                         }
@@ -981,7 +981,7 @@ object CombinedActionExecutor {
                     val failed =
                         action.packageNames.filterNot { pkg ->
                             com.sameerasw.essentials.utils.FreezeManager
-                                .freezeApp(context, pkg)
+                                .freezeApp(context, pkg, action.freezeMode)
                         }
                     if (failed.isNotEmpty()) error(context.getString(R.string.automation_failed_apps, failed.joinToString()))
                 }
@@ -989,7 +989,7 @@ object CombinedActionExecutor {
                     val failed =
                         action.packageNames.filterNot { pkg ->
                             com.sameerasw.essentials.utils.FreezeManager
-                                .unfreezeApp(context, pkg)
+                                .unfreezeApp(context, pkg, action.freezeMode)
                         }
                     if (failed.isNotEmpty()) error(context.getString(R.string.automation_failed_apps, failed.joinToString()))
                 }

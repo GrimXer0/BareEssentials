@@ -73,7 +73,6 @@ object ActionRegistry {
                 Action.FreezeApps(),
                 Action.UnfreezeApps(),
                 Action.FreezeTag(),
-                Action.SetFreezeMode(),
                 Action.PinApp,
                 Action.SplitScreen,
                 Action.Keyboard(),

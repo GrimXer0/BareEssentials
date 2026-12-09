@@ -36,8 +36,9 @@ object FreezeManager {
     fun freezeApp(
         context: Context,
         packageName: String,
+        modeOverride: Int? = null,
     ): Boolean {
-        val mode = PerAppFreezeModeStore.effectiveMode(context, packageName) // 0: FREEZE, 1: SUSPEND
+        val mode = modeOverride ?: PerAppFreezeModeStore.effectiveMode(context, packageName) // 0: FREEZE, 1: SUSPEND
 
         return if (mode == 1) {
             suspendApp(context, packageName)
@@ -57,8 +58,9 @@ object FreezeManager {
     fun unfreezeApp(
         context: Context,
         packageName: String,
+        modeOverride: Int? = null,
     ): Boolean {
-        val mode = PerAppFreezeModeStore.effectiveMode(context, packageName)
+        val mode = modeOverride ?: PerAppFreezeModeStore.effectiveMode(context, packageName)
 
         return if (mode == 1) {
             unsuspendApp(context, packageName)

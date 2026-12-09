@@ -62,7 +62,9 @@ fun FreezeTagSettingsSheet(
     val view = LocalView.current
 
     val modeOptions = listOf("Freeze", "Unfreeze")
+    val freezeMethodOptions: List<Int?> = listOf(null, 0, 1)
     var selectedMode by remember { mutableStateOf(initialAction.mode) }
+    var selectedFreezeMethod by remember { mutableStateOf(initialAction.freezeMode) }
     var selectedTagIds by remember { mutableStateOf(initialAction.tagIds.toSet()) }
 
     EssentialsBottomSheet(
@@ -95,6 +97,25 @@ fun FreezeTagSettingsSheet(
                             context.getString(R.string.action_freeze)
                         } else {
                             context.getString(R.string.action_unfreeze)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            RoundedCardContainer {
+                SegmentedPicker(
+                    items = freezeMethodOptions,
+                    selectedItem = selectedFreezeMethod,
+                    onItemSelected = { method ->
+                        HapticUtil.performUIHaptic(view)
+                        selectedFreezeMethod = method
+                    },
+                    labelProvider = { method ->
+                        when (method) {
+                            0 -> context.getString(R.string.diy_freeze_mode_disable)
+                            1 -> context.getString(R.string.diy_freeze_mode_suspend)
+                            else -> context.getString(R.string.diy_freeze_mode_default)
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -201,6 +222,7 @@ fun FreezeTagSettingsSheet(
                         Action.FreezeTag(
                             mode = selectedMode,
                             tagIds = selectedTagIds.toList(),
+                            freezeMode = selectedFreezeMethod,
                         ),
                     )
                     onDismiss()

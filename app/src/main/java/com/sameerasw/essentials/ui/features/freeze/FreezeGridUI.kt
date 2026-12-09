@@ -825,6 +825,9 @@ fun AppGridItem(
                 expanded = showMenu,
                 onDismissRequest = { showMenu = false },
             ) {
+                var perAppFreezeMode by remember(app.packageName, showMenu) {
+                    mutableStateOf(com.sameerasw.essentials.utils.PerAppFreezeModeStore.getOverride(context, app.packageName))
+                }
                 SegmentedDropdownMenuItem(
                     text = {
                         Text(
@@ -847,6 +850,34 @@ fun AppGridItem(
                                 painterResource(
                                     id = if (isFrozen) R.drawable.rounded_mode_cool_off_24 else R.drawable.rounded_mode_cool_24,
                                 ),
+                            contentDescription = null,
+                        )
+                    },
+                )
+
+                SegmentedDropdownMenuItem(
+                    text = {
+                        val modeLabel =
+                            when (perAppFreezeMode) {
+                                1 -> stringResource(R.string.diy_freeze_mode_suspend)
+                                0 -> stringResource(R.string.diy_freeze_mode_disable)
+                                else -> stringResource(R.string.diy_freeze_mode_default)
+                            }
+                        Text("${stringResource(R.string.diy_freeze_mode_label)}: $modeLabel")
+                    },
+                    onClick = {
+                        val next: Int? =
+                            when (perAppFreezeMode) {
+                                null -> 1
+                                1 -> 0
+                                else -> null
+                            }
+                        com.sameerasw.essentials.utils.PerAppFreezeModeStore.setOverride(context, app.packageName, next)
+                        perAppFreezeMode = next
+                    },
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(id = R.drawable.rounded_settings_24),
                             contentDescription = null,
                         )
                     },
